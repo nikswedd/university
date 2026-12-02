@@ -2,17 +2,22 @@ import random
 import time
 
 
+
 def bubble_sort(a):
-    n = len(a)
-    for end in range(n - 1, 0, -1):
-        changed = False
-        for i in range(end):
-            if a[i] > a[i + 1]:
-                a[i], a[i + 1] = a[i + 1], a[i]
-                changed = True
-        if not changed:
-            break
+    b = len(a)
+
+    while b != 0:
+        i = 0
+
+        for j in range(1, b):
+            if a[j - 1] > a[j]:
+                a[j - 1], a[j] = a[j], a[j - 1]
+                i = j
+
+        b = i
+
     return a
+
 
 
 def shaker_sort(a):
